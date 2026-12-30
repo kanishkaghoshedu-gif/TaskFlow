@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <aside>
+        <h2><span>✓</span> TaskFlow</h2>
+
+        <small>PERSONAL WORKSPACE</small>
+
+        <nav>
+            <button data-filter="" class="active">▦ &nbsp; All tasks</button>
+            <button data-filter="Pending">◷ &nbsp; Pending</button>
+            <button data-filter="In Progress">◐ &nbsp; In progress</button>
+            <button data-filter="Completed">✓ &nbsp; Completed</button>
+        </nav>
+
+        <div class="bottom">
+            <a href="/docs" target="_blank" rel="noopener">
+                REST API documentation ↗
+            </a>
+            <p>Python · FastAPI · SQLite</p>
+        </div>
+    </aside>
+
+    <main>
+
+        <header>
+            <div>
+                <small>MY WORKSPACE / DASHBOARD</small>
+                <h1>My tasks</h1>
+                <p>Plan your day, stay organised and get things done.</p>
+            </div>
+
+            <button class="primary" id="new">+ New task</button>
+        </header>
+
+        <section class="stats">
+
+            <article>
+                Total tasks
+                <strong id="total">0</strong>
+                <p>All your work</p>
+            </article>
+
+            <article>
+                Pending
+                <strong id="pending">0</strong>
+                <p>Ready to start</p>
+            </article>
+
+            <article>
+                In progress
+                <strong id="in_progress">0</strong>
+                <p>Keep going</p>
+            </article>
+
+            <article>
+                Completed
+                <strong id="completed">0</strong>
+                <p>Nicely done!</p>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panelhead">
+                <div>
+                    <h2>Task list</h2>
+                    <p id="progress">0% completed</p>
+                </div>
+
+                <input id="search" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+
+                <select id="priorityFilter">
+                    <option value="">All priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <div class="track">
+                <div id="bar"></div>
+            </div>
+
+            <div id="message" role="status"></div>
+
+            <div id="tasks"></div>
+
+        </section>
+
+        <footer>
+            TaskFlow · Python &amp; SQL web application
+        </footer>
+
+    </main>
+
+    <dialog id="dialog">
+
+        <form id="form">
+
+            <div class="panelhead">
+                <h2 id="formtitle">New task</h2>
+                <button type="button" id="close">×</button>
+            </div>
+
+            <label>
+                Task title
+                <input name="title" required maxlength="120">
+            </label>
+
+            <label>
+                Description
+                <textarea name="description" rows="3" maxlength="1000"></textarea>
+            </label>
+
+            <label>
+                Due date
+                <input type="date" name="due_date">
+            </label>
+
+            <label>
+                Priority
+                <select name="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+            </label>
+
+            <label>
+                Status
+                <select name="status">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                </select>
+            </label>
+
+            <div id="error" role="alert"></div>
+
+            <button class="primary">Save task</button>
+
+        </form>
+
+    </dialog>
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
